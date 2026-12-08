@@ -31,7 +31,7 @@ export const SYSTEM_NAMES: string[] = [
 "Bayd", "Bari'", "Bidbid", "Bleiz", "Bandurah", "Blewit", "Beithe", "Bisclavret", "Baydaq", "Bokštas", "Bebras",
 "Corydon", "Cunot", "Coll", "Ceirt", "Cleyre", "Coudre",
 "Dar", "Dabaran", "Dhanab", "Dubb", "Donovia",
-"Eadhadh", "Equitan", "Erminig", "Eog",
+"Eadhadh", "Equitan", "Erminig", "Eog", "Estragon",
 "Firk", "Fard", "Fakkah", "Furud", "Fakhidh", "Ferne", "Fresne",
 "Ghul", "Ghumaysa", "Ghafr",  "Gevelled", "Gwezenn", "Glenn Ayr", "Grybu", "Gorgas",
 "Haddar", "Hirsh", "Haqqar", "Heval", "Houyhnhnm",
@@ -312,6 +312,12 @@ export const SYSTEM_METADATA: Record<string, StarInfo> = {
 		type: "Animal",
 		lang: "Breton",
 		blurb: "Eog is Breton (and Welsh) for Salmon."
+	},
+	"Estragon": {
+		name: "Estragon",
+		type: "Plant",
+		lang: "French",
+		blurb: "The French word for tarragon."
 	},
 	"Firk": {
 		name: "Firk",
