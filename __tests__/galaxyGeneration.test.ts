@@ -20,5 +20,5 @@ describe('determineNationGovernment', () => {
         for(const succession of selectedSuccessions){
             expect(successionKeys).toContain(succession);
         }
-    }),
+    })
 })
