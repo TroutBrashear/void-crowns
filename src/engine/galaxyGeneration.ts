@@ -1,5 +1,5 @@
 import type { Species } from '../types/gameState';
-import type {  Org, OrgRelation, OrgCategory } from '../types/govState';
+import type {  Org, OrgRelation, OrgCategory, OrgGovernment } from '../types/govState';
 import type { System, Planetoid, Deposit, Lane } from '../types/geoState';
 import type { Character } from '../types/charState';
 import { shuffle } from '../utils/shuffle';
@@ -8,11 +8,13 @@ import { colorPicker } from '../utils/colors';
 import { PLANETOID_TAGS } from '../data/tags';
 import type { PlanetoidGenerationProcess } from '../data/tags';
 import { SYSTEM_NAMES, SPECIES_NAMES } from '../data/names';
+import { SUCCESSION_CATALOG } from '../data/politics/succession';
 
 //TODO: create additional sizes that can be adaptively chosen based on the number of systems we need to fit
 const WIDTH_DEFAULT = 5000;
 const HEIGHT_DEFAULT = 2000;
 
+const successionTypes = Object.keys(SUCCESSION_CATALOG);
 
 let lastDepositId = 0;
 
@@ -558,13 +560,29 @@ export function generateGalaxy (numSystems: number ): {systems: System[],  plane
 
 
 
-//this is a placeholder. It should eventually take an Org's traits into consideration to determine whether it starts with different kinds of child orgs, like a religious organization, corporation, or mercenary group.
+//TODO: this is a placeholder. It should eventually take an Org's traits into consideration to determine whether it starts with different kinds of child orgs, like a religious organization, corporation, or mercenary group.
 function determineChildOrgType(org: Org): OrgCategory {
 	if(org){
 		return 'corporation';
 	}
 	return 'corporation';
 }
+
+export function determineNationGovernment(): OrgGovernment {
+	let newOrgGovernment =  {
+		succession: "heriditary",
+		leaderTermDuration: -1,
+		presentTermEnd: 0,
+		homeSystem: 0, //temp, to be overwritten during the findHomes phase of gameInit
+	}
+
+	const successionTypeRoll = (Math.random() * successionTypes.length);
+
+	newOrgGovernment.succession = successionTypes[successionTypeRoll];
+
+	return newOrgGovernment;
+}
+
 
 export function generateStartingOrgs(numOrgs: number): {orgs: Org[], chars: Character[]} {
 	const newOrgs: Org[] = [];
@@ -580,12 +598,7 @@ export function generateStartingOrgs(numOrgs: number): {orgs: Org[], chars: Char
 				color: colorPicker(),
 				nameList: 'default',
 			},
-			government: {
-				succession: "heriditary",
-				leaderTermDuration: -1,
-				presentTermEnd: 0,
-				homeSystem: 0, //temp, to be overwritten during the findHomes phase of gameInit
-			},
+			government: determineNationGovernment(),
 			resources: { credits: 0, rocks: 0, gas: 0},
 			ownedPlanetoids: [],
 			characters: {

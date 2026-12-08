@@ -27,7 +27,6 @@ export interface OrgGovernment {
     homeSystem: number; //a System.id
 }
 
-
 export interface Org {
     readonly id: number;
     category: OrgCategory;
