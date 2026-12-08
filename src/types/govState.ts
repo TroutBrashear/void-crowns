@@ -20,6 +20,13 @@ export interface OrgRelation {
     opinion: number;
 }
 
+export interface OrgGovernment {
+    succession: string;
+    leaderTermDuration: number; //semi-fixed number. -1 indicates no term duration
+    presentTermEnd: number; //calculated value of currentTick + leaderTermDuration
+    homeSystem: number; //a System.id
+}
+
 
 export interface Org {
     readonly id: number;
@@ -30,12 +37,7 @@ export interface Org {
         color: string;
         nameList: string;
     }
-    government: {
-        succession: string;
-        leaderTermDuration: number; //semi-fixed number. -1 indicates no term duration
-        presentTermEnd: number; //calculated value of currentTick + leaderTermDuration
-        homeSystem: number; //a System.id
-    }
+    government: OrgGovernment;
 
     ownedPlanetoids: number[]; //planetoidIds
 
