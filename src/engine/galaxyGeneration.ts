@@ -576,7 +576,7 @@ export function determineNationGovernment(): OrgGovernment {
 		homeSystem: 0, //temp, to be overwritten during the findHomes phase of gameInit
 	}
 
-	const successionTypeRoll = (Math.random() * successionTypes.length);
+	const successionTypeRoll = Math.floor((Math.random() * successionTypes.length));
 
 	newOrgGovernment.succession = successionTypes[successionTypeRoll];
 
