@@ -14,14 +14,13 @@ function PoliticsPanel() {
 
     const playerOrg = useGameStore(state => state.orgs.entities[1]);
     const characters = useGameStore(state => state.characters.entities);
-
+    const planetoids = useGameStore(state => state.planetoids.entities);
 
     //something is seriously wrong in this case...
     if(!playerOrg){
       return null;
     }
 
-    const planetoids = useGameStore(state => state.planetoids.entities);
     const orgPlanetoids = Object.values(planetoids).filter(planetoid => planetoid.ownerNationId === 1);
 
     let leaderChar;
